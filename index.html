@@ -19,12 +19,12 @@ body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);min-height:100v
 .head h1{font-family:'Noto Kufi Arabic','Tajawal',sans-serif;font-size:19px;font-weight:800;color:var(--gold);line-height:1.7;margin-top:8px}
 .head p{color:var(--muted);font-size:14px;margin-top:2px}
 .links{display:flex;flex-direction:column;gap:10px}
-a.link{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);border:1px solid var(--line);box-shadow:0 6px 18px rgba(124,92,16,.08),inset 0 1px 0 rgba(255,255,255,.9);font-weight:700;font-size:16px;transition:transform .15s,box-shadow .15s}
-a.link:active{transform:scale(.985)}
-a.link .ic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-light),#fff7dd);border:1px solid var(--line);color:var(--gold);font-size:18px}
-a.link .tx{flex:1;line-height:1.5}
-a.link .tx small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
-a.link .ar{color:var(--gold2);font-size:18px}
+a.link,button.link{font:inherit;text-align:right;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);border:1px solid var(--line);box-shadow:0 6px 18px rgba(124,92,16,.08),inset 0 1px 0 rgba(255,255,255,.9);font-weight:700;font-size:16px;transition:transform .15s,box-shadow .15s}
+a.link:active,button.link:active{transform:scale(.985)}
+a.link .ic,button.link .ic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold-light),#fff7dd);border:1px solid var(--line);color:var(--gold);font-size:18px}
+a.link .tx,button.link .tx{flex:1;line-height:1.5}
+a.link .tx small,button.link .tx small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+a.link .ar,button.link .ar{color:var(--gold2);font-size:18px}
 a.link.featured{background:linear-gradient(135deg,#a87c14,#7c5c10);color:#fff;border-color:#7c5c10}
 a.link.featured .ic{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
 a.link.featured .tx small{color:#f7ead0}
@@ -35,6 +35,10 @@ a.link.featured .ar{color:#ffe9b0}
 .social{display:flex;justify-content:center;gap:12px;margin-top:20px}
 .social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);border:1px solid var(--line);box-shadow:0 6px 16px rgba(124,92,16,.10),inset 0 1px 0 rgba(255,255,255,.9);color:var(--gold)}
 .social svg{width:21px;height:21px;fill:currentColor}
+button.link .tx{text-align:right;font-weight:700}
+.iban{font-size:11.5px;letter-spacing:.3px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#7c5c10;color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(124,92,16,.35);opacity:0;transition:.3s;z-index:50;font-size:15px}
+.toast.show{transform:translate(-50%,0);opacity:1}
 .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px;line-height:1.8}
 </style>
 </head>
@@ -47,8 +51,8 @@ a.link.featured .ar{color:#ffe9b0}
   </header>
   <h2 class="sec">طرق التبرع والدفع للجمعية</h2>
 <nav class="links">
-  <a class="link" href="https://biladcharity.blogspot.com/2023/11/building-iban.html" target="_blank" rel="noopener"><span class="ic">🏗️</span><span class="tx">نسخ الأيبان للصدقة الجارية لمشروع بناء المبنى الخيري</span><span class="ar">‹</span></a>
-  <a class="link" href="https://biladcharity.blogspot.com/2022/02/copy-to-clipboard-in-blogger.html" target="_blank" rel="noopener"><span class="ic">🤲</span><span class="tx">نسخ الأيبان لدفع الصدقات العامة</span><span class="ar">‹</span></a>
+  <button type="button" class="link copy-iban" data-iban="BH60BBKU00100000475069"><span class="ic">🏗️</span><span class="tx">نسخ الأيبان للصدقة الجارية لمشروع بناء المبنى الخيري<small class="iban">BH60 •••• 5069 — اضغط للنسخ</small></span><span class="ar">⧉</span></button>
+  <button type="button" class="link copy-iban" data-iban="BH63BBKU00100000407503"><span class="ic">🤲</span><span class="tx">نسخ الأيبان لدفع الصدقات العامة<small class="iban">BH63 •••• 7503 — اضغط للنسخ</small></span><span class="ar">⧉</span></button>
   <a class="link" href="https://www.biladcharity.org/ar/qpay" target="_blank" rel="noopener"><span class="ic">⚡</span><span class="tx">الدفع السريع</span><span class="ar">‹</span></a>
 </nav>
 <h2 class="sec">ملء وتقديم الاستمارات</h2>
@@ -72,5 +76,25 @@ a.link.featured .ar{color:#ffe9b0}
 </div>
 <p class="foot">الجمعية الخيرية للبلاد القديم والزنج وعذاري والصالحية</p>
 </div>
+<div class="toast" id="toast">تم نسخ الأيبان ✓</div>
+<script>
+document.querySelectorAll('.copy-iban').forEach(function(b){
+  b.addEventListener('click',async function(){
+    var iban=b.dataset.iban, ok=false;
+    try{ await navigator.clipboard.writeText(iban); ok=true; }catch(e){
+      var t=document.createElement('textarea'); t.value=iban; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try{ ok=document.execCommand('copy'); }catch(e2){}
+      t.remove();
+    }
+    var toast=document.getElementById('toast');
+    toast.textContent= ok ? 'تم نسخ الأيبان ✓' : iban;
+    toast.classList.add('show');
+    if(navigator.vibrate) navigator.vibrate(40);
+    clearTimeout(window._toastTimer);
+    window._toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  });
+});
+</script>
 </body>
 </html>
